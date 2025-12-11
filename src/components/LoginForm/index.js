@@ -1,7 +1,6 @@
 import {Component} from 'react'
 import Cookies from 'js-cookie'
 import {Redirect} from 'react-router-dom'
-
 import './index.css'
 
 class LoginForm extends Component {
@@ -55,38 +54,38 @@ class LoginForm extends Component {
   renderPasswordField = () => {
     const {password} = this.state
     return (
-      <>
+      <div className="input-container">
         <label className="input-label" htmlFor="password">
-          PASSWORD
+          Password
         </label>
         <input
           type="password"
           id="password"
-          className="password-input-field"
+          className="input-field"
           value={password}
           onChange={this.onChangePassword}
-          placeholder="Password"
+          placeholder="Enter your password"
         />
-      </>
+      </div>
     )
   }
 
   renderUsernameField = () => {
     const {username} = this.state
     return (
-      <>
+      <div className="input-container">
         <label className="input-label" htmlFor="username">
-          USERNAME
+          Username
         </label>
         <input
           type="text"
           id="username"
-          className="username-input-field"
+          className="input-field"
           value={username}
           onChange={this.onChangeUsername}
-          placeholder="Username"
+          placeholder="Enter your username"
         />
-      </>
+      </div>
     )
   }
 
@@ -98,29 +97,39 @@ class LoginForm extends Component {
     }
     return (
       <div className="login-form-container">
-        <img
-          src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-logo-img.png"
-          className="login-website-logo-mobile-image"
-          alt="website logo"
-        />
-        <img
-          src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-login-img.png"
-          className="login-image"
-          alt="website login"
-        />
-        <form className="form-container" onSubmit={this.submitForm}>
+        <div className="login-card">
           <img
             src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-logo-img.png"
-            className="login-website-logo-desktop-image"
+            className="login-logo"
             alt="website logo"
           />
-          <div className="input-container">{this.renderUsernameField()}</div>
-          <div className="input-container">{this.renderPasswordField()}</div>
-          <button type="submit" className="login-button">
-            Login
-          </button>
-          {showSubmitError && <p className="error-message">*{errorMsg}</p>}
-        </form>
+          <div className="login-content">
+            <img
+              src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-login-img.png"
+              className="login-image"
+              alt="login illustration"
+            />
+            <form className="form-container" onSubmit={this.submitForm}>
+              {this.renderUsernameField()}
+              {this.renderPasswordField()}
+              <button type="submit" className="login-button">
+                Login
+              </button>
+              {showSubmitError && <p className="error-message">*{errorMsg}</p>}
+            </form>
+          </div>
+          <div className="credentials">
+            <p className="credentials-text">
+              <strong>Nithin Babu Veeramachineni</strong>
+            </p>
+            <p className="credentials-text">
+              <strong>Sample Username:</strong> rahul
+            </p>
+            <p className="credentials-text">
+              <strong>Sample Password:</strong> rahul@2021
+            </p>
+          </div>
+        </div>
       </div>
     )
   }
